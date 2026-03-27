@@ -69,6 +69,9 @@ const Reminder = mongoose.model('Reminder',   ReminderSchema);
 
 // ─── Gemini Setup ─────────────────────────────────────────────────────────────
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+const model = genAI.getGenerativeModel({
+  model: "gemini-1.5-flash"
+});
 
 // ─── Deep Emotion Analyser ────────────────────────────────────────────────────
 function analyseEmotion(text) {
@@ -456,7 +459,8 @@ cron.schedule('0 7 * * *', async () => {
       `You are Pixie, Narendraa's closest AI companion. Give him a warm, energetic morning message in Hinglish. ` +
       `Today is ${new Date().toDateString()}. Keep it under 3 sentences. Be genuine and caring.`
     );
-    const briefing = result.response.text();
+const response = await result.response;
+const briefing = response.text();
     io.emit('morning_briefing', { content: briefing });
     console.log('🌅 Morning briefing sent');
   } catch (e) { console.error('Briefing error:', e.message); }
