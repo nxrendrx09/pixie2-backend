@@ -300,7 +300,7 @@ async function extractMemory(text) {
 // ─── Agentic Gemini Chat (with tool loop) ────────────────────────────────────
 async function agenticChat(systemPrompt, history, userMessage, imageData) {
   const model = genAI.getGenerativeModel({
-    model: "gemini-1.5-flash-latest",
+    model: "gemini-pro",
     systemInstruction: systemPrompt,
     tools
   });
